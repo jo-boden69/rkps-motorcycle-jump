@@ -6,8 +6,8 @@ static double rnd(void) {
 }
 
 #ifdef __wasm__
-extern double sin(double);
-extern double cos(double);
+__attribute__((import_module("env"),import_name("sin"))) extern double sin(double);
+__attribute__((import_module("env"),import_name("cos"))) extern double cos(double);
 #else
 #include <math.h>
 #endif
@@ -108,3 +108,4 @@ int main(int argc,char **argv) {
     return 0;
 }
 #endif
+

@@ -1,0 +1,71 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Motorcycle Jump</title><style>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px system-ui}main{max-width:1060px;margin:auto;padding:4vh 20px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,b,label{font:bold 14px Consolas,monospace;letter-spacing:1px}small,b{color:var(--a)}h1{font:1000 italic clamp(35px,6vw,66px)/1 Arial;letter-spacing:-.06em;margin:8px 0 16px}button{font:700 15px system-ui;color:inherit;background:var(--panel);border:1px solid #8885;padding:12px 16px;cursor:pointer;border-radius:9px;touch-action:manipulation}button:hover,button:focus-visible{outline:2px solid var(--a)}button.primary{background:var(--a);color:var(--bg)}button:disabled{opacity:.55}svg{display:block;width:100%}section{margin-top:16px}p{line-height:1.55;margin:6px 0}#status{font-weight:bold;font-size:19px}footer{margin-top:20px;opacity:.76;font-size:14px}
+@media(max-width:600px){main{padding:18px 10px}button{padding:10px;font-size:14px}}
+body{--bg:#fff5da;--panel:#fffaf0;--fg:#292035;--a:#b93920}h1{font-stretch:condensed;text-transform:uppercase}#scene{border:3px solid #292035;border-radius:16px;background:#ffb568}
+.controls{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:22px;align-items:center;padding:20px;background:#fffbef;border:2px solid;border-radius:14px;box-shadow:0 5px #292035}
+input{display:block;width:100%;margin:14px 0 0;accent-color:var(--a);cursor:pointer}label{letter-spacing:0}output{color:var(--a);float:right}#launch{padding:16px 27px;font-size:18px;border:2px solid #292035}#status{max-width:680px}#data{color:#874431}
+@media(max-width:740px){.controls{grid-template-columns:1fr 1fr;padding:12px;gap:16px}#launch{padding:12px}label{font-size:13px}}
+</style><main><header><div><small>ПУСТЫНЯ МОХАВЕ　 /　 ТРЮКОВАЯ ПЛОЩАДКА</small><h1>Motorcycle Jump</h1></div><b id="score">УДАЧНЫХ 0 / 0</b></header>
+<svg id="scene" viewBox="0 0 1000 390" role="img" aria-label="Трамплины и автобусы на фоне гор">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f98565"/><stop offset="1" stop-color="#ffdf90"/></linearGradient>
+<g id="bus"><rect x=".4" y="-5.9" width="14.2" height="5.6" rx=".8" fill="#ffca48" stroke="#382436" stroke-width=".28"/><path stroke="#502f3a" stroke-width=".32" d="M.5 -2.4H14.6M.5 -1.8H14.6"/><path stroke="#352a40" stroke-width="2.1" stroke-dasharray="1.55 .35" d="M1 -4.1H14.2"/><circle cx="3" cy="-.9" r="1" fill="#282036"/><circle cx="12" cy="-.9" r="1" fill="#282036"/><path stroke="#fff1bc" stroke-width=".48" d="M1 -5.8H14"/></g>
+<g id="bike" stroke="#262039" stroke-width=".41" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="-2.5" cy="-1" r="1" fill="#f3b464"/><circle cx="2.5" cy="-1" r="1" fill="#f3b464"/>
+<path d="M-2.5 -1L0 -1L1.3 -2.8L-1.6 -2.2Z" fill="#ff5034"/><path d="M2.5 -1L1 -3.4H.3M-1 -2.3L-2.9 -2.9" fill="none"/>
+<path d="M-1.2 -2.8L-.5 -4.5L.4 -4L-.4 -2.4L.45 -2L0 -1" fill="#f34326" stroke-width=".62"/>
+<path d="M-.2 -4.1L.55 -3.4H1.2" stroke="#fff6d6"/><circle cx=".35" cy="-5" r=".92" fill="#fff4d8"/><path d="M.4 -5H1.2"/>
+</g></defs>
+<path fill="url(#sky)" d="M0 0H1000V390H0Z"/><circle cx="765" cy="126" r="92" fill="#ffeb9c"/>
+<path fill="#f5a061" d="M0 196L90 126L132 150L230 71L384 208L480 142L550 200L670 147L832 222L950 120L1000 147V390H0Z"/>
+<path fill="#c65d45" d="M0 116L94 111L107 173L158 195L198 247L318 201L364 215L387 147L449 146L458 214L525 238L640 199L671 209L790 174L868 209L895 89L963 86L978 151L1000 164V390H0Z"/>
+<path fill="#85414b" d="M0 187L109 250L235 268L315 236L476 283L616 228L750 256L1000 158V390H0Z"/>
+<path stroke="#49283d" stroke-width="8" fill="none" stroke-linecap="round" d="M53 328V222M53 274Q29 274 29 260V246M53 253Q75 253 75 240V233M945 330V250M945 293Q930 293 930 278V267"/>
+<path fill="#402539" d="M0 317H1000V390H0Z"/><path stroke="#ffb365" stroke-width="4" d="M0 320H1000"/>
+<g id="track"></g><text x="500" y="363" text-anchor="middle" fill="#ffdc96" font-size="18" font-family="monospace" id="distance"></text>
+</svg>
+<section class="row"><div id="status" role="status">Попади на зелёный спуск за автобусами</div><b id="data"></b></section>
+<section class="controls"><label>Автобусы <output></output><input type="range" min="1" max="14" value="5"></label><label>Угол <output></output><input type="range" min="1" max="89" value="35"></label><label>Скорость <output></output><input type="range" min="5" max="100" value="40"></label><button class="primary" id="launch">Прыжок ↗</button></section>
+<footer>Подбери скорость и угол. Зона посадки занимает 20 футов. Чем дальше от начала спуска, тем выше риск срыва. Пробел — старт.</footer>
+<script>const $=s=>document.querySelector(s),g=new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(atob('AGFzbQEAAAABGgVgAXwBfGABfwBgAX8BfGAAAX9gA3x8fAF/AhUCA2VudgNzaW4AAANlbnYDY29zAAADBgUBAgIDBAUDAQASBgkBfwFBgIDAAAsHKQYGbWVtb3J5AgAEaW5pdAACAnB4AAMCcHkABAVzdGVwcwAFA2ZseQAGCsEHBQ0AQQAgADYCgIDAgAALEQAgAEEDdEGQgMCAAGorAwALEQAgAEEDdEGQgMKAAGorAwALCwBBACgCkIDEgAALgAcCBnwHf0EAQgA3A5CAwIAAQQBCgICAgICAgIzAADcDkIDCgABBAEEANgKQgMSAACACRAAAAAAAAPg/oiEDIAFEysNCrWnekT+iIQQgAEQAAAAAAAAuQKIhBUQAAAAAAAAYQCEBRAAAAAAAAAAAIQZEAAAAAAAAAAAhAEQAAAAAAAAAACEHRAAAAAAAABhAIQIDQEQAAAAAAAAAACACIAQQgICAgAAgAyAGoSIDRJqZmZmZmbk/oiIGoiIIoSACIAYgBBCBgICAAKIgAKAiACAFZhsiAiACRAAAAAAAAAAAYxshAiABIAigIAdEmpmZmZmZCUCgIgdEmpmZmZmZuT+ioSEBIANEAAAAAAAAXkCjRAAAAAAAAEBAoiEGAkBBACgCkIDEgAAiCUH+H0oNAEEAIAlBAWoiCTYCkIDEgAAgCUEDdCIJQZCAwIAAaiAAOQMAIAlBkIDCgABqIAE5AwALIAZEmpmZmZmZuT+iIQYgASACZA0AC0EAKAKAgMCAACEJAkACQAJAIAAgBWNFDQBBACAJQY3M5QBsQd/mu+MDaiIKNgKAgMCAACAFIAChRAAAAAAAABRAoyICIAKgIAq4RAAAAAAAAPA9okQAAAAAAAAUQKKgRAAAAAAAAOA/oCECQQIhCwwBCwJAIAAgBUQAAAAAAAA0QKAiAWVFDQBBACAJQY3M5QBsQd/mu+MDaiIJNgKAgMCAAEEBIQsgACAFoUQAAAAAAAA+QKMgCbhEAAAAAAAA8D2ioESamZmZmZnpP2UNAgtBACAJQY3M5QBsQd/mu+MDaiIKNgKAgMCAACAKuEQAAAAAAADwPaJEAAAAAAAAFECiIABEAAAAAAAANECgIAWhRAAAAAAAADRAo6AhAkEDQQQgACABZBshCwtBDkQAAAAAAADwPyACIAJEAAAAAAAA8D9lG/wCIAJEAAAAAAAALEBkGyEMQQAhCUGggMSAACENA0AgDSAJNgIAIA1BBGohDSAJQQFqIglBDkcNAAsgDEEBSA0AQQ4hDUEOIAxrIQ5B1IDEgAAhCQNAIApBjczlAGxB3+a74wNqIgq4RAAAAAAAAPA9okQAAAAAAECPQKL8AiANb0ECdEGggMSAAGoiDCgCACEPIAwgCSgCADYCACAJIA82AgAgCUF8aiEJIA1Bf2oiDSAOSg0AC0EAIAo2AoCAwIAACyALCw=='),c=>c.charCodeAt(0))),{env:Math}).exports;
+g.init(crypto.getRandomValues(new Uint32Array(1))[0]);
+const sliders=[...document.querySelectorAll('input')],btn=$('#launch');
+let wins=0,total=0;
+function layout(maxX=0,maxY=0){
+ let [n,a,s]=sliders.map(el=>+el.value),j=n*15;
+ sliders.forEach((v,i)=>v.previousElementSibling.textContent=v.value+['','°',' миль/ч'][i]);
+ let ramp=6/Math.tan(a*Math.PI/180),left=Math.max(22,ramp+8),right=Math.max(j+28,maxX+6);
+ let k=Math.min(9,960/(left+right),290/(maxY+8)),origin=(1000+(left-right)*k)/2;
+ $('#track').setAttribute('transform','translate('+origin+' 317) scale('+k+')');
+ $('#track').innerHTML='<path fill="#302439" stroke="#302439" stroke-width=".6" d="M-'+ramp+' 0L0 -6V0Z M'+j+' 0v-6l20 6Z"/><path stroke="#83ffc4" stroke-width=".8" d="M'+j+' -6l20 6"/>'+
+ Array.from({length:n},(_,i)=>'<use href="#bus" x="'+(15*i)+'"/>').join('')+
+ '<polyline id="trail" fill="none" stroke="#fffdeb" stroke-linecap="round" stroke-width=".55" stroke-dasharray=".1 2"/><use href="#bike" id="rider" transform="translate(0 -6) rotate(-'+a+')"/>';
+ $('#distance').textContent='ЗОНА ПОСАДКИ   '+j+' — '+(j+20)+' ФУТОВ';
+ return [n,a,s]
+}
+function reset(){layout();$('#data').textContent='';$('#status').textContent='Попади на зелёный спуск за автобусами'}
+sliders.forEach(el=>el.oninput=reset);
+function launch(){
+ if(btn.disabled)return;
+ let [b,a,s]=layout(),r=g.fly(b,a,s),n=g.steps(),points=Array.from({length:n+1},(_,i)=>[g.px(i),-g.py(i)]);
+ layout(g.px(n),Math.max(...points.map(t=>-t[1])));
+ [btn,...sliders].forEach(el=>el.disabled=true);
+ $('#status').textContent='В полёте…';
+ let start=performance.now();
+ function frame(t){
+  let f=Math.max(0,Math.min(n,(t-start)*n/Math.max(800,Math.min(n*80,4200)))),i=Math.min(n-1,Math.floor(f));
+  let [x,y]=points[i],dx=points[i+1][0]-x,dy=points[i+1][1]-y;
+  x+=dx*(f-i);y+=dy*(f-i);
+  $('#rider').setAttribute('transform','translate('+x+' '+Math.min(y,0)+') rotate('+(f===n?(r===1?16:56):Math.atan2(dy,dx)*180/Math.PI)+')');
+  $('#trail').setAttribute('points',points.slice(0,i+1).join(' ')+' '+x+','+y);
+  $('#data').textContent=x.toFixed(1)+' ФУТ.  /  '+(f/10).toFixed(1)+' С';
+  if(f<n)return requestAnimationFrame(frame);
+  total++;if(r===1)wins++;
+  $('#score').textContent='УДАЧНЫХ '+wins+' / '+total;
+  $('#status').textContent=['','Удачная посадка!','Недолёт. Добавь скорости','Перелёт. Снизь скорость','Срыв на спуске. Целься ближе к началу'][r];
+  [btn,...sliders].forEach(el=>el.disabled=false);btn.textContent='Ещё раз ↗'
+ }
+ requestAnimationFrame(frame)
+}
+btn.onclick=launch;onkeydown=e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)launch()}};reset()
+</script></main></html>

@@ -14,8 +14,9 @@ $(BIN): game.c
 linux: game.c
 	zig cc -target x86_64-linux-gnu $(FLAGS) $< -o game-linux -lm
 game.wasm: game.c
-	zig cc -target wasm32-freestanding -nostdlib -fno-builtin $(FLAGS) -Wl,--no-entry -Wl,--allow-undefined -Wl,--export=init -Wl,--export=fly -Wl,--export=steps -Wl,--export=px -Wl,--export=py $< -o $@
+	zig cc -target wasm32-freestanding -nostdlib -fno-builtin $(FLAGS) -Wl,--no-entry -Wl,--export=init -Wl,--export=fly -Wl,--export=steps -Wl,--export=px -Wl,--export=py $< -o $@
 web: game.wasm
 	$(PYTHON) build.py
 test: all
 	$(PYTHON) test.py
+
