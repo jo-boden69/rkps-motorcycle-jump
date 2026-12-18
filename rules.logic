@@ -1,0 +1,61 @@
+x = 4096
+y = 4096
+injury = 14
+
+def fly(buses,angle,speed):
+    target = buses*15
+    a = angle*.01745
+    ground = 6
+    fall = 0
+    drag = 0
+    h = 6
+    d = 0
+    speed = speed*1.5
+    n = 0
+    x[0] = 0
+    y[0] = 6
+    flying = 1
+    while flying:
+        speed = speed-drag
+        f = speed*.1
+        r = f*sin(a)
+        fall = fall+32*.1
+        h = h+r-fall*.1
+        d = d+f*cos(a)
+        drag = speed/120*32*.1
+        if d >= target:
+            ground = ground-r
+        if ground < 0:
+            ground = 0
+        if n < 4095:
+            n = n+1
+            x[n] = d
+            y[n] = h
+        flying = h>ground
+    if d < target:
+        status = 2
+        damage = (target-d)/5*2+rnd()*5+.5
+    else:
+        status = 3
+        if d <= target+20:
+            if (d-target)/30+rnd() <= .8:
+                return 1
+            status = 4
+        damage = (d+20-target)/20+rnd()*5
+    count = trunc(damage)
+    if count > 14:
+        count = 14
+    if count < 1:
+        count = 1
+    i = 0
+    while i < 14:
+        injury[i] = i
+        i = i+1
+    k = 14
+    while k > 14-count:
+        v = trunc(rnd()*1000)%k
+        temp = injury[v]
+        injury[v] = injury[k-1]
+        injury[k-1] = temp
+        k = k-1
+    return status
